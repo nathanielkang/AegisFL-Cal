@@ -357,9 +357,9 @@ class KDDNet(nn.Module):
         self.bn2 = nn.BatchNorm1d(64)
         self.fc3 = nn.Linear(64, 32)
         self.bn3 = nn.BatchNorm1d(32)
-        self.fc4 = nn.Linear(32, 5)  # 5 classes (normal + 4 attack types)
+        self.fc4 = nn.Linear(32, 23)  # 23 labels: normal and 22 attack types
         self.dropout = nn.Dropout(0.3)
-        self.num_classes = 5
+        self.num_classes = 23
         self.fc = self.fc4
         
     def forward(self, x):
@@ -523,7 +523,7 @@ def create_model(model_type, num_classes, **kwargs):
                 return AdultNet(input_dim=input_dim)
             elif input_dim == 29:
                 return CreditNet(input_dim=input_dim)
-        elif num_classes == 5:  # KDD Cup 99
+        elif num_classes == 23:  # KDD Cup 99
             return KDDNet(input_dim=kwargs.get('input_dim', 41))
         elif num_classes == 7:
             return CovertypeNet(input_dim=kwargs.get('input_dim', 54))

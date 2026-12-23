@@ -1,16 +1,25 @@
-﻿__pycache__/
+__pycache__/
 *.py[cod]
 .venv/
 venv/
+env/
 .env
-results/
-results__*/
-data/MNIST/
-data/FashionMNIST/
-data/cifar-10-batches-py/
-data/svhn/
-data/ag_news/
-data/kddcup99/
-*.csv
+.idea/
+.vscode/
 .DS_Store
-paper/
+Thumbs.db
+
+# Credentials
+kaggle/
+*.json
+
+# Downloaded datasets
+data/*
+!data/*.py
+
+# Run outputs
+results*/
+*.csv
+*.log
+*.png
+!docs/figures/*.png

@@ -287,7 +287,7 @@ def evaluate_accuracy(model, dataloader, device):
                 if total_per_class[c] > 0:
                     class_acc = 100.0 * correct_per_class[c] / total_per_class[c]
                 else:
-                    class_acc = 0.0 # Or float('nan')
+                    class_acc = float('nan')  # no test sample of this class
                 per_class_accuracy_map[c] = class_acc
                 # print(f"Class {c} Accuracy: {class_acc:.2f}% ({int(correct_per_class[c])}/{int(total_per_class[c])})")
         else:
